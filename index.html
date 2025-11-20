@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Formulario Multi-Página</title>
+
+<!-- Enlace al CSS -->
+<link rel="stylesheet" href="styles.css">
+
+</head>
+<body>
+<div class="card">
+
+    <!-- Página 1 -->
+    <div id="page1" class="page active">
+        <h2>Página 1 – Datos Personales</h2>
+        <div id="err1" class="error"></div>
+
+        <label>Nombre<input id="nombre"></label>
+        <label>Apellido<input id="apellido"></label>
+        <label>Edad<input type="number" id="edad"></label>
+
+        <button class="next" onclick="savePage1()">Siguiente</button>
+    </div>
+
+    <!-- Página 2 -->
+    <div id="page2" class="page">
+        <h2>Página 2 – Familiares</h2>
+        <div id="err2" class="error"></div>
+
+        <label>Nombre<input id="fam_nombre"></label>
+        <label>Parentesco<input id="fam_parentesco"></label>
+        <label>Edad<input type="number" id="fam_edad"></label>
+        <button class="add" onclick="addFamiliar()">Agregar</button>
+
+        <div id="listaFamilia"></div>
+
+        <button class="back" onclick="goTo(1)">Atrás</button>
+        <button class="next" onclick="validarFamilia()">Siguiente</button>
+    </div>
+
+    <!-- Página 3 -->
+    <div id="page3" class="page">
+        <h2>Página 3 – Condiciones Pre-Existentes</h2>
+        <div id="err3" class="error"></div>
+
+        <label>Enfermedad<input id="cond_enf"></label>
+        <label>Tiempo con la enfermedad<input id="cond_tiempo"></label>
+        <button class="add" onclick="addCondicion()">Agregar</button>
+
+        <div id="listaCondiciones"></div>
+
+        <button class="back" onclick="goTo(2)">Atrás</button>
+        <button class="next" onclick="validarCondiciones()">Siguiente</button>
+    </div>
+
+    <!-- Página 4 -->
+    <div id="page4" class="page">
+        <h2>Página 4 – Internamientos</h2>
+        <div id="err4" class="error"></div>
+
+        <label>Fecha<input type="date" id="int_fecha"></label>
+        <label>Centro Médico<input id="int_centro"></label>
+        <label>Diagnóstico<input id="int_diag"></label>
+        <button class="add" onclick="addInternamiento()">Agregar</button>
+
+        <div id="listaInternamientos"></div>
+
+        <button class="back" onclick="goTo(3)">Atrás</button>
+        <button class="next" onclick="validarInternamientos()">Siguiente</button>
+    </div>
+
+    <!-- Página 5 -->
+    <div id="page5" class="page">
+        <h2>Página 5 – Resumen</h2>
+
+        <div id="output" class="resumen-box"></div>
+
+        <button class="back" onclick="goTo(4)">Atrás</button>
+    </div>
+
+</div>
+
+<!-- Enlace al JS -->
+<script src="script.js"></script>
+
+</body>
+</html>
